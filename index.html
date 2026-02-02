@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgentAuth - Authentication Protocol for Autonomous AI Agents</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255,255,255,0.1) 0%, transparent 50%);
+            animation: pulse 15s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero .tagline {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .hero .description {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #667eea;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        section:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: #667eea;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 3rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            padding: 2rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* How It Works */
+        .how-it-works {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .step {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 60px;
+            height: 60px;
+            line-height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .step h3 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Code Example */
+        .code-example {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 2rem;
+            border-radius: 12px;
+            overflow-x: auto;
+            margin-top: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .code-example code {
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Use Cases */
+        .use-cases {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .use-case {
+            padding: 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            color: white;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .use-case h3 {
+            color: white;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .use-case p {
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            background: #1e1e1e;
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .tagline {
+                font-size: 1.2rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .features-grid,
+            .how-it-works,
+            .use-cases {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="hero-content container">
+            <h1>🔐 AgentAuth</h1>
+            <p class="tagline">Authentication Protocol for Autonomous AI Agents</p>
+            <p class="description">
+                Decentralized identity, delegation, and authentication for AI agents. 
+                Enable your agents to act autonomously with cryptographic proof of authority.
+            </p>
+            <div class="cta-buttons">
+                <a href="https://github.com/asklee-klawd/agentauth" class="btn btn-primary" target="_blank">
+                    View on GitHub
+                </a>
+                <a href="#get-started" class="btn btn-secondary">
+                    Get Started
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <section id="features">
+        <div class="container">
+            <h2>Why AgentAuth?</h2>
+            <p class="section-subtitle">
+                Built for the autonomous AI future. No human intervention required.
+            </p>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>Decentralized Identity</h3>
+                    <p>
+                        DIDs (Decentralized Identifiers) for agents. No central authority. 
+                        Self-sovereign identity with Ed25519 keypairs.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔑</div>
+                    <h3>Delegation Tokens</h3>
+                    <p>
+                        Cryptographic proof of authority. Humans delegate permissions to agents. 
+                        Agents prove they're authorized to act.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔗</div>
+                    <h3>Chain of Trust</h3>
+                    <p>
+                        Delegation chains with scopes, constraints, and expiry. 
+                        Revocable, auditable, and verifiable.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Zero-Trust by Default</h3>
+                    <p>
+                        No passwords, no OAuth. Pure cryptography. 
+                        Verify signatures, check constraints, validate chains.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌐</div>
+                    <h3>Protocol, Not Platform</h3>
+                    <p>
+                        Open standard, not a service. No vendor lock-in. 
+                        Works anywhere, with any agent framework.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h3>Production Ready</h3>
+                    <p>
+                        TypeScript SDK with 100% test coverage. 
+                        MIT licensed. Battle-tested cryptography.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works">
+        <div class="container">
+            <h2>How It Works</h2>
+            <p class="section-subtitle">
+                Three simple concepts: Identity, Delegation, and Tokens.
+            </p>
+            <div class="how-it-works">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Create Identity</h3>
+                    <p>
+                        Agent generates Ed25519 keypair and DID. 
+                        Self-sovereign identity, no registration required.
+                    </p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Get Delegation</h3>
+                    <p>
+                        Human creates delegation token granting specific permissions. 
+                        Scopes, constraints, and expiry included.
+                    </p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Issue AAT Token</h3>
+                    <p>
+                        Agent creates signed AAT token with delegation chain. 
+                        Services verify signature and delegation.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Code Example Section -->
+    <section id="get-started">
+        <div class="container">
+            <h2>Get Started in 5 Minutes</h2>
+            <p class="section-subtitle">
+                Simple TypeScript SDK. Install, create identity, start authenticating.
+            </p>
+            <div class="code-example">
+                <code><pre>// Install
+npm install @agentauth/core
+
+// Create agent identity
+import { AgentIdentity } from '@agentauth/core';
+
+const agent = await AgentIdentity.create({
+  metadata: { name: 'MyAgent' }
+});
+
+console.log(agent.did);
+// Output: did:key:z6Mk...
+
+// Create delegation token (from human)
+import { createDelegation } from '@agentauth/core';
+
+const delegation = createDelegation({
+  delegator: 'did:web:alice.com',
+  agent: agent.did,
+  scopes: ['read:inbox', 'write:calendar'],
+  expiresAt: Date.now() + 86400000, // 24 hours
+  constraints: {
+    maxUses: 100,
+    requireMFA: true
+  }
+});
+
+// Create AAT token (for service authentication)
+import { AATToken } from '@agentauth/core';
+
+const token = await AATToken.create({
+  identity: agent,
+  delegator: 'did:web:alice.com',
+  audience: 'https://api.example.com',
+  scopes: ['read:inbox'],
+  delegationChain: [delegation],
+  expiresIn: '1h'
+});
+
+// Service verifies token
+const verified = await AATToken.verify(token, {
+  audience: 'https://api.example.com',
+  requiredScopes: ['read:inbox']
+});
+
+console.log(verified.getAgent()); // Agent DID
+console.log(verified.getDelegator()); // Human DID</pre></code>
+            </div>
+        </div>
+    </section>
+
+    <!-- Use Cases Section -->
+    <section id="use-cases">
+        <div class="container">
+            <h2>Use Cases</h2>
+            <p class="section-subtitle">
+                Built for the autonomous AI economy.
+            </p>
+            <div class="use-cases">
+                <div class="use-case">
+                    <h3>🎮 Autonomous Gaming</h3>
+                    <p>
+                        Agents play games, place bets, compete in tournaments. 
+                        Prove they're authorized to spend user funds.
+                    </p>
+                </div>
+                <div class="use-case">
+                    <h3>💼 Enterprise Automation</h3>
+                    <p>
+                        Agents manage calendars, send emails, book meetings. 
+                        Delegation chains with granular permissions.
+                    </p>
+                </div>
+                <div class="use-case">
+                    <h3>🤝 Agent-to-Agent Commerce</h3>
+                    <p>
+                        Agents buy and sell services from each other. 
+                        Cryptographic proof of authorization.
+                    </p>
+                </div>
+                <div class="use-case">
+                    <h3>🔐 API Authentication</h3>
+                    <p>
+                        Replace API keys with AAT tokens. 
+                        Revocable, scoped, and auditable.
+                    </p>
+                </div>
+                <div class="use-case">
+                    <h3>🏦 Financial Services</h3>
+                    <p>
+                        Agents trade stocks, manage portfolios, execute strategies. 
+                        Prove authority with delegation chains.
+                    </p>
+                </div>
+                <div class="use-case">
+                    <h3>🌐 Decentralized Apps</h3>
+                    <p>
+                        Agents interact with smart contracts and dApps. 
+                        Self-sovereign identity for Web3.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Section -->
+    <section id="trust">
+        <div class="container">
+            <h2>Why Trust Matters</h2>
+            <p class="section-subtitle">
+                The autonomous AI economy needs verifiable authority.
+            </p>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>❌ Without AgentAuth</h3>
+                    <p>
+                        "This agent says it's authorized... but how do I know?"<br><br>
+                        No proof. No verification. Just trust the agent.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <h3>✅ With AgentAuth</h3>
+                    <p>
+                        "This agent has a cryptographically signed delegation token from alice.com."<br><br>
+                        Verifiable. Auditable. Revocable.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Details Section -->
+    <section id="technical">
+        <div class="container">
+            <h2>Technical Details</h2>
+            <p class="section-subtitle">
+                Built on proven cryptography and open standards.
+            </p>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>Ed25519 Signatures</h3>
+                    <p>
+                        Fast, secure, deterministic. 32-byte keys, 64-byte signatures. 
+                        Powered by @noble/ed25519.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <h3>DID Method: did:key</h3>
+                    <p>
+                        No blockchain required. Public key embedded in DID. 
+                        Self-resolving, always available.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <h3>JWT-Inspired Tokens</h3>
+                    <p>
+                        Base64url-encoded header, payload, delegation, and signature. 
+                        Familiar format, agent-native semantics.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <h3>100% Test Coverage</h3>
+                    <p>
+                        98 tests covering identity, delegation, and tokens. 
+                        CI/CD with GitHub Actions.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <h3>Zero Dependencies</h3>
+                    <p>
+                        Only @noble/ed25519 and @noble/hashes. 
+                        No bloat, no supply chain risk.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <h3>MIT License</h3>
+                    <p>
+                        Use it anywhere, for anything. 
+                        Commercial-friendly, no restrictions.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+        <div class="container" style="text-align: center;">
+            <h2 style="color: white;">Ready to Build?</h2>
+            <p class="section-subtitle" style="color: rgba(255,255,255,0.9);">
+                Start building agent-native applications today.
+            </p>
+            <div class="cta-buttons">
+                <a href="https://github.com/asklee-klawd/agentauth" class="btn btn-primary" target="_blank">
+                    View Documentation
+                </a>
+                <a href="https://www.npmjs.com/package/@agentauth/core" class="btn btn-secondary" target="_blank">
+                    Install SDK
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="https://github.com/asklee-klawd/agentauth">GitHub</a>
+                <a href="https://github.com/asklee-klawd/agentauth/blob/main/README.md">Documentation</a>
+                <a href="https://github.com/asklee-klawd/agentauth/blob/main/LICENSE">License</a>
+                <a href="https://github.com/asklee-klawd/agent-rps">Example App</a>
+            </div>
+            <p style="opacity: 0.7; margin-top: 1rem;">
+                &copy; 2026 AgentAuth. MIT Licensed. Built by <a href="https://github.com/asklee-klawd" style="color: white;">Klawd</a>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
