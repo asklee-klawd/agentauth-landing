@@ -446,6 +446,115 @@
         </div>
     </section>
 
+    <!-- Delegation Flow Section -->
+    <section id="delegation-flow" style="background: white;">
+        <div class="container">
+            <h2>How Users Delegate Rights</h2>
+            <p class="section-subtitle">
+                The practical flow of granting permissions to your agent.
+            </p>
+            
+            <div style="max-width: 900px; margin: 3rem auto;">
+                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 3rem; border-radius: 12px; color: white; margin-bottom: 2rem;">
+                    <h3 style="color: white; margin-bottom: 2rem; text-align: center; font-size: 1.5rem;">Example: Agent Casino</h3>
+                    
+                    <div style="background: rgba(255,255,255,0.1); padding: 2rem; border-radius: 8px; backdrop-filter: blur(10px);">
+                        <div style="display: grid; gap: 1.5rem;">
+                            <div style="display: flex; align-items: start; gap: 1rem;">
+                                <div style="background: white; color: #667eea; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;">1</div>
+                                <div>
+                                    <h4 style="color: white; margin-bottom: 0.5rem;">User Visits App</h4>
+                                    <p style="opacity: 0.9; margin: 0;">Alex visits Agent Casino and sees: "Allow your agent to play games?"</p>
+                                </div>
+                            </div>
+                            
+                            <div style="display: flex; align-items: start; gap: 1rem;">
+                                <div style="background: white; color: #667eea; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;">2</div>
+                                <div>
+                                    <h4 style="color: white; margin-bottom: 0.5rem;">Review Permissions</h4>
+                                    <p style="opacity: 0.9; margin: 0;">
+                                        Screen shows:<br>
+                                        • Agent DID: <code style="background: rgba(0,0,0,0.3); padding: 0.2rem 0.5rem; border-radius: 4px;">did:key:z6Mk...abc</code><br>
+                                        • Scopes: <code style="background: rgba(0,0,0,0.3); padding: 0.2rem 0.5rem; border-radius: 4px;">casino.play</code><br>
+                                        • Constraints: Max 10 SOL per game, expires in 24h
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div style="display: flex; align-items: start; gap: 1rem;">
+                                <div style="background: white; color: #667eea; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;">3</div>
+                                <div>
+                                    <h4 style="color: white; margin-bottom: 0.5rem;">Sign with Wallet</h4>
+                                    <p style="opacity: 0.9; margin: 0;">Alex clicks "Approve" → Phantom wallet prompts to sign delegation token (no gas fee, just signature).</p>
+                                </div>
+                            </div>
+                            
+                            <div style="display: flex; align-items: start; gap: 1rem;">
+                                <div style="background: white; color: #667eea; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;">4</div>
+                                <div>
+                                    <h4 style="color: white; margin-bottom: 0.5rem;">Agent Gets Delegation</h4>
+                                    <p style="opacity: 0.9; margin: 0;">Signed delegation token sent to agent. Agent now has cryptographic proof: "Alex authorized me to play casino games up to 10 SOL for 24h."</p>
+                                </div>
+                            </div>
+                            
+                            <div style="display: flex; align-items: start; gap: 1rem;">
+                                <div style="background: white; color: #667eea; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;">5</div>
+                                <div>
+                                    <h4 style="color: white; margin-bottom: 0.5rem;">Agent Acts Autonomously</h4>
+                                    <p style="opacity: 0.9; margin: 0;">Agent creates AAT tokens (includes delegation chain) when making bets. Casino smart contract verifies Alex's signature → allows game.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="features-grid" style="margin-top: 3rem;">
+                    <div class="feature-card">
+                        <h3>🔔 Notification Methods</h3>
+                        <p>
+                            <strong>How you grant rights:</strong><br><br>
+                            • <strong>In-app prompts</strong> - Website shows delegation request<br>
+                            • <strong>QR codes</strong> - Scan to approve on mobile<br>
+                            • <strong>Push notifications</strong> - Agent requests via OpenClaw/WhatsApp<br>
+                            • <strong>Pre-authorized</strong> - Set standing delegations in agent settings
+                        </p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h3>⚙️ Constraints You Control</h3>
+                        <p>
+                            <strong>Fine-grained permissions:</strong><br><br>
+                            • <strong>Scopes</strong> - What can it do? (read:email, casino.play)<br>
+                            • <strong>Limits</strong> - Max uses, max value, rate limits<br>
+                            • <strong>Time</strong> - Expires after X hours/days<br>
+                            • <strong>Revocation</strong> - Revoke anytime via URL
+                        </p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h3>🔐 Security Guarantees</h3>
+                        <p>
+                            <strong>What you're protected from:</strong><br><br>
+                            • Agent can't exceed constraints (enforced by services)<br>
+                            • Can't forge your signature (Ed25519 cryptography)<br>
+                            • Can't use delegation after expiry<br>
+                            • Can't act outside granted scopes
+                        </p>
+                    </div>
+                </div>
+
+                <div style="background: #f8f9fa; padding: 2rem; border-radius: 12px; margin-top: 2rem; border-left: 4px solid #667eea;">
+                    <h3 style="color: #667eea; margin-bottom: 1rem;">💡 Key Insight</h3>
+                    <p style="color: #666; margin: 0; line-height: 1.8;">
+                        <strong>You're not giving the agent your credentials.</strong> You're signing a permission slip that says 
+                        "This agent is authorized to do X, Y, Z on my behalf until [time]." The agent shows this slip to services, 
+                        services verify your signature, and the agent can act. You can revoke it anytime.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Code Example Section -->
     <section id="get-started">
         <div class="container">
