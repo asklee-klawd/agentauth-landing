@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgentAuth - Authorize Agent</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 500px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .header .trust-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        .content {
+            padding: 2rem;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: #667eea;
+        }
+
+        .spinner {
+            border: 3px solid rgba(102, 126, 234, 0.3);
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .error {
+            background: rgba(239, 68, 68, 0.1);
+            border: 2px solid #ef4444;
+            border-radius: 8px;
+            padding: 1.5rem;
+            color: #dc2626;
+            margin-bottom: 1rem;
+        }
+
+        .error h2 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .section {
+            margin-bottom: 1.5rem;
+        }
+
+        .label {
+            display: block;
+            color: #666;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.5px;
+        }
+
+        .value {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 0.9rem;
+            word-break: break-all;
+            color: #333;
+        }
+
+        .service-info {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            border: 2px solid #667eea;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-info h2 {
+            color: #667eea;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .service-info .url {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .scopes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .scope {
+            background: #667eea;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        .constraints {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+        }
+
+        .constraint {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .constraint:last-child {
+            border-bottom: none;
+        }
+
+        .constraint-value {
+            font-weight: 600;
+            color: #667eea;
+        }
+
+        .warning {
+            background: rgba(234, 179, 8, 0.1);
+            border: 2px solid #eab308;
+            border-radius: 8px;
+            padding: 1rem;
+            color: #854d0e;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-deny {
+            background: white;
+            color: #ef4444;
+            border: 2px solid #ef4444;
+        }
+
+        .btn-deny:hover {
+            background: #fef2f2;
+        }
+
+        .btn-approve {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-approve:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .success {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .success-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .success h2 {
+            color: #22c55e;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 1rem;
+            color: #999;
+            font-size: 0.85rem;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .footer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔐 Agent Authorization</h1>
+            <div class="trust-badge">
+                ✓ Trusted AgentAuth Platform
+            </div>
+        </div>
+
+        <div class="content" id="content">
+            <div class="loading">
+                <div class="spinner"></div>
+                <p>Verifying authorization request...</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            Powered by <a href="https://agentauth.com">AgentAuth</a> • 
+            <a href="https://docs.agentauth.com">Documentation</a>
+        </div>
+    </div>
+
+    <script>
+        // Parse JWT token from URL
+        function parseJwt(token) {
+            try {
+                const base64Url = token.split('.')[1];
+                const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+                const jsonPayload = decodeURIComponent(atob(base64).split('').map(c => 
+                    '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)
+                ).join(''));
+                return JSON.parse(jsonPayload);
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function showError(title, message) {
+            document.getElementById('content').innerHTML = `
+                <div class="error">
+                    <h2>${title}</h2>
+                    <p>${message}</p>
+                </div>
+                <button onclick="window.close()" class="btn btn-deny" style="width: 100%">
+                    Close
+                </button>
+            `;
+        }
+
+        function showApprovalUI(request) {
+            const presets = {
+                'per-action': '5 minutes (single use)',
+                '1-hour': '1 hour',
+                '24-hours': '24 hours',
+                '7-days': '7 days',
+                '30-days': '30 days',
+                'permanent': 'Permanent (with rate limits)'
+            };
+
+            let constraintsHTML = '';
+            if (request.constraints) {
+                constraintsHTML = '<div class="constraints">';
+                
+                if (request.preset) {
+                    constraintsHTML += `
+                        <div class="constraint">
+                            <span>Duration</span>
+                            <span class="constraint-value">${presets[request.preset] || request.preset}</span>
+                        </div>
+                    `;
+                }
+                
+                if (request.constraints.maxValuePerUse) {
+                    constraintsHTML += `
+                        <div class="constraint">
+                            <span>Max Value/Use</span>
+                            <span class="constraint-value">${request.constraints.maxValuePerUse / 1e9} SOL</span>
+                        </div>
+                    `;
+                }
+                
+                if (request.constraints.maxUsesPerHour) {
+                    constraintsHTML += `
+                        <div class="constraint">
+                            <span>Max Uses/Hour</span>
+                            <span class="constraint-value">${request.constraints.maxUsesPerHour}</span>
+                        </div>
+                    `;
+                }
+                
+                if (request.constraints.maxUses) {
+                    constraintsHTML += `
+                        <div class="constraint">
+                            <span>Max Total Uses</span>
+                            <span class="constraint-value">${request.constraints.maxUses}</span>
+                        </div>
+                    `;
+                }
+                
+                constraintsHTML += '</div>';
+            }
+
+            document.getElementById('content').innerHTML = `
+                <div class="service-info">
+                    <h2>${request.service}</h2>
+                    <div class="url">${request.serviceUrl}</div>
+                </div>
+
+                <div class="section">
+                    <label class="label">Agent Identity (DID)</label>
+                    <div class="value">${request.agentDID}</div>
+                </div>
+
+                <div class="section">
+                    <label class="label">Agent Name</label>
+                    <div class="value">${request.agentName || 'Unknown Agent'}</div>
+                </div>
+
+                <div class="section">
+                    <label class="label">Requested Permissions</label>
+                    <div class="scopes">
+                        ${request.scopes.map(s => `<span class="scope">${s}</span>`).join('')}
+                    </div>
+                </div>
+
+                ${constraintsHTML ? `
+                    <div class="section">
+                        <label class="label">Constraints</label>
+                        ${constraintsHTML}
+                    </div>
+                ` : ''}
+
+                <div class="warning">
+                    ⚠️ By approving, you authorize this agent to act on your behalf within the specified constraints. 
+                    You can revoke this authorization at any time.
+                </div>
+
+                <div class="actions">
+                    <button onclick="handleDeny()" class="btn btn-deny">
+                        Deny
+                    </button>
+                    <button onclick="handleApprove()" class="btn btn-approve" id="approve-btn">
+                        Approve & Sign
+                    </button>
+                </div>
+            `;
+
+            // Store request globally for approve/deny handlers
+            window.authRequest = request;
+        }
+
+        function showSuccess() {
+            document.getElementById('content').innerHTML = `
+                <div class="success">
+                    <div class="success-icon">✅</div>
+                    <h2>Authorization Successful!</h2>
+                    <p>The agent has been authorized and can now act on your behalf.</p>
+                    <button onclick="window.close()" class="btn btn-approve" style="margin-top: 2rem; width: 100%">
+                        Done
+                    </button>
+                </div>
+            `;
+        }
+
+        async function handleApprove() {
+            const btn = document.getElementById('approve-btn');
+            btn.disabled = true;
+            btn.textContent = 'Processing...';
+
+            try {
+                // TODO: Connect wallet and sign delegation
+                // For now, show placeholder
+                alert('Wallet integration needed. In production:\n1. Connect Phantom/MetaMask\n2. Sign delegation\n3. Send to callback URL');
+                
+                // Simulate approval
+                const response = await fetch(window.authRequest.callbackUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        requestId: window.authRequest.requestId,
+                        approved: true,
+                        delegation: {
+                            /* delegation token would go here */
+                        }
+                    })
+                });
+
+                if (response.ok) {
+                    showSuccess();
+                } else {
+                    throw new Error('Failed to send approval');
+                }
+            } catch (error) {
+                alert('Failed to approve: ' + error.message);
+                btn.disabled = false;
+                btn.textContent = 'Approve & Sign';
+            }
+        }
+
+        async function handleDeny() {
+            try {
+                await fetch(window.authRequest.callbackUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        requestId: window.authRequest.requestId,
+                        approved: false
+                    })
+                });
+                
+                window.close();
+            } catch (error) {
+                window.close();
+            }
+        }
+
+        // Initialize
+        (async () => {
+            const params = new URLSearchParams(window.location.search);
+            const token = params.get('token');
+
+            if (!token) {
+                showError('Missing Token', 'No authorization token provided.');
+                return;
+            }
+
+            const request = parseJwt(token);
+            if (!request) {
+                showError('Invalid Token', 'Could not decode authorization token.');
+                return;
+            }
+
+            // Check if expired
+            if (request.timestamp + (5 * 60 * 1000) < Date.now()) {
+                showError('Link Expired', 'This authorization link has expired. Please request a new one from the agent.');
+                return;
+            }
+
+            // Show approval UI
+            showApprovalUI(request);
+        })();
+    </script>
+</body>
+</html>
